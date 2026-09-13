@@ -227,7 +227,7 @@ st.markdown(
 # -------------------------------------------------
 @st.cache_resource
 def load_model_files():
-    loaded_model = joblib.load("fuel_model.pkl")
+    loaded_model = joblib.load("fuel_model_compressed.pkl")
     loaded_columns = joblib.load("model_columns.pkl")
     return loaded_model, loaded_columns
 
@@ -238,7 +238,7 @@ try:
 except FileNotFoundError:
     st.error(
         "The model files could not be found. Make sure "
-        "`fuel_model.pkl` and `model_columns.pkl` are in the "
+        "`fuel_model_compressed.pkl` and `model_columns.pkl` are in the "
         "same folder as `app.py`."
     )
     st.stop()
