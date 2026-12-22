@@ -1,2 +1,5 @@
-# sa-fuel-cost-predictor
-Machine-learning application for predicting fuel costs in South Africa.
+streamlit
+pandas==2.2.3
+numpy==2.3.5
+scikit-learn==1.8.0
+joblib==1.5.3
