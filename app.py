@@ -444,22 +444,21 @@ if st.button("Calculate Estimated Fuel Cost"):
 
         if weather_column in model_columns:
             input_data.loc[0, weather_column] = 1
+    try:
+            prediction = model.predict(input_data)[0]
 
-try:
-    prediction = model.predict(input_data)[0]
+            st.markdown(
+                f"""
+                <div class="result-card">
+                    <h3>Total Fuel Cost</h3>
+                    <h1><b>R{prediction:,.2f}</b></h1>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
-    st.markdown(
-        f"""
-        <div class="result-card">
-            <h3>Total Fuel Cost</h3>
-            <h1><b>R{prediction:,.2f}</b></h1>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-except Exception as error:
-    st.error(f"Prediction failed: {error}")
+        except Exception as error:
+            st.error(f"Prediction failed: {error}")
 
 # -------------------------------------------------
 # FOOTER
