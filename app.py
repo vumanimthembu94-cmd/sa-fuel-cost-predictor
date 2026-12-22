@@ -444,7 +444,7 @@ if st.button("Calculate Estimated Fuel Cost"):
 
         if weather_column in model_columns:
             input_data.loc[0, weather_column] = 1
-    try:
+        try:
             prediction = model.predict(input_data)[0]
 
             st.markdown(
